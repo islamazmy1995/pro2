@@ -1,0 +1,326 @@
+/* Shoe Store — Custom Django Admin Theme */
+
+:root {
+    --admin-primary: #0f3460;
+    --admin-primary-light: #16213e;
+    --admin-accent: #667eea;
+    --admin-accent-2: #764ba2;
+    --admin-success: #10b981;
+    --admin-warning: #f59e0b;
+    --admin-card-bg: #ffffff;
+    --admin-body-bg: #f0f4f8;
+}
+
+/* Header */
+#header {
+    background: linear-gradient(135deg, var(--admin-primary) 0%, var(--admin-primary-light) 50%, #1a1a2e 100%);
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(15, 52, 96, 0.35);
+}
+
+#header a:link,
+#header a:visited {
+    color: #fff;
+}
+
+#branding h1 {
+    font-weight: 700;
+    font-size: 1.35rem;
+    letter-spacing: -0.02em;
+}
+
+#branding h1 a {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+#user-tools {
+    font-weight: 500;
+}
+
+#user-tools a {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Breadcrumbs */
+div.breadcrumbs {
+    background: var(--admin-card-bg);
+    border-bottom: 1px solid #e2e8f0;
+    color: #64748b;
+    padding: 12px 24px;
+}
+
+div.breadcrumbs a {
+    color: var(--admin-accent);
+}
+
+/* Content area */
+#content {
+    padding: 24px;
+}
+
+#content-main {
+    background: transparent;
+}
+
+body.dashboard #content {
+    max-width: 1400px;
+}
+
+/* Dashboard welcome */
+.admin-welcome-banner {
+    background: linear-gradient(135deg, var(--admin-accent), var(--admin-accent-2));
+    color: #fff;
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin-bottom: 28px;
+    box-shadow: 0 10px 40px rgba(102, 126, 234, 0.35);
+}
+
+.admin-welcome-banner h2 {
+    margin: 0 0 8px;
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: #fff;
+}
+
+.admin-welcome-banner p {
+    margin: 0;
+    opacity: 0.9;
+    font-size: 1rem;
+}
+
+.admin-welcome-banner .banner-actions {
+    margin-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.admin-welcome-banner .banner-btn {
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    transition: background 0.2s;
+}
+
+.admin-welcome-banner .banner-btn:hover {
+    background: rgba(255, 255, 255, 0.35);
+    color: #fff;
+}
+
+/* Stats cards */
+.admin-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 32px;
+}
+
+.admin-stat-card {
+    background: var(--admin-card-bg);
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e2e8f0;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.admin-stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.admin-stat-card .stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+}
+
+.admin-stat-card .stat-icon.products { background: #ede9fe; }
+.admin-stat-card .stat-icon.featured { background: #fef3c7; }
+.admin-stat-card .stat-icon.users { background: #d1fae5; }
+.admin-stat-card .stat-icon.cart { background: #ffe4e6; }
+
+.admin-stat-card .stat-value {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--admin-primary);
+    line-height: 1.2;
+}
+
+.admin-stat-card .stat-label {
+    color: #64748b;
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin-top: 4px;
+}
+
+/* Module / app list */
+.dashboard #content-main .module,
+.app-products .module,
+#changelist .results {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e2e8f0;
+}
+
+.module h2,
+.module caption {
+    background: linear-gradient(90deg, var(--admin-primary), var(--admin-primary-light));
+    color: #fff;
+    padding: 12px 16px;
+    font-weight: 600;
+}
+
+.module table th {
+    background: #f8fafc;
+}
+
+/* Buttons */
+.button,
+input[type=submit],
+input[type=button],
+.submit-row input,
+a.button {
+    border-radius: 8px !important;
+    font-weight: 600;
+}
+
+.button.default,
+input[type=submit].default,
+.submit-row input.default {
+    background: linear-gradient(135deg, var(--admin-accent), var(--admin-accent-2)) !important;
+    border: none !important;
+}
+
+/* Product list thumbnail */
+.admin-product-thumb {
+    width: 56px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 2px solid #e2e8f0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.admin-image-preview {
+    max-width: 280px;
+    max-height: 280px;
+    border-radius: 12px;
+    border: 2px solid #e2e8f0;
+    margin-top: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+/* Change form */
+fieldset.module.aligned {
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 20px;
+    background: #fff;
+}
+
+fieldset.module h2 {
+    background: #f8fafc;
+    color: var(--admin-primary);
+    border-bottom: 1px solid #e2e8f0;
+}
+
+/* Login page */
+body.login {
+    background: linear-gradient(135deg, #1a1a2e, #0f3460) !important;
+}
+
+body.login #header {
+    background: transparent !important;
+    box-shadow: none;
+}
+
+body.login #content {
+    padding: 0 20px 40px;
+}
+
+body.login #content-main {
+    margin: 0 auto;
+}
+
+body.login .login #container {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    max-width: 420px;
+    margin: 40px auto;
+    padding: 0;
+}
+
+body.login .login #container::before {
+    content: '👟 Shoe Store — تسجيل دخول الإدارة';
+    display: block;
+    text-align: center;
+    padding: 24px 20px 0;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--admin-primary);
+}
+
+.login {
+    background: linear-gradient(135deg, #1a1a2e, #0f3460);
+}
+
+.login #header {
+    background: transparent;
+    box-shadow: none;
+}
+
+.login #container {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    max-width: 420px;
+}
+
+.login .submit-row input {
+    width: 100%;
+    padding: 12px;
+    font-size: 1rem;
+}
+
+/* Demo data notice */
+.admin-demo-notice {
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    color: #92400e;
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+}
+
+.admin-demo-notice strong {
+    display: block;
+    margin-bottom: 4px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .admin-stats-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    .admin-welcome-banner {
+        padding: 20px;
+    }
+}

@@ -1,0 +1,30 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | Shoe Store{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'admin/css/custom_admin.css' %}">
+<style>
+    body, #header, #content, input, select, textarea, button {
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif !important;
+    }
+</style>
+{% endblock %}
+
+{% block branding %}
+<h1 id="site-name">
+    <a href="{% url 'admin:index' %}">
+        <span aria-hidden="true">👟</span> Shoe Store — لوحة التحكم
+    </a>
+</h1>
+{% endblock %}
+
+{% block nav-global %}
+<a href="/" class="banner-btn" style="margin-right:12px;color:#fff!important;border:none!important;">
+    عرض المتجر
+</a>
+{% endblock %}

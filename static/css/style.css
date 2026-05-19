@@ -1,0 +1,223 @@
+/* Shoe Store - Global styles (Bootstrap 5 base) */
+
+:root {
+    --primary-color: #0d6efd;
+    --accent-dark: #1a1a2e;
+    --hero-bg: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+body {
+    background-color: #f8f9fa;
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+    color: #1a1a2e;
+}
+
+.page-main {
+    padding-top: 0.5rem;
+}
+
+/* Navbar */
+.brand-logo {
+    font-size: 1.35rem;
+    letter-spacing: -0.02em;
+}
+
+.navbar-search .form-control {
+    border-radius: 2rem 0 0 2rem;
+    min-width: 180px;
+}
+
+.navbar-search .btn {
+    border-radius: 0 2rem 2rem 0;
+}
+
+.cart-badge {
+    font-size: 0.65rem;
+}
+
+/* Footer */
+.site-footer {
+    background: var(--accent-dark);
+}
+
+.footer-text {
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.65);
+    text-decoration: none;
+    display: block;
+    padding: 0.25rem 0;
+    transition: color 0.2s;
+}
+
+.footer-links a:hover {
+    color: #fff;
+}
+
+.footer-contact li {
+    padding: 0.35rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.social-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.social-btn:hover {
+    background: var(--primary-color);
+    color: #fff;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Scroll animations */
+.animate-ready {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.animate-in {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Detail page */
+.detail-image-wrap {
+    background: #fff;
+}
+
+.detail-features li {
+    padding: 0.35rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Auth pages */
+.auth-page {
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+}
+
+.auth-card {
+    border-radius: 1rem !important;
+}
+
+/* WhatsApp (checkout / orders) — shared */
+.btn-whatsapp {
+    background: #25d366;
+    border-color: #25d366;
+    color: #fff;
+    font-weight: 700;
+}
+
+.btn-whatsapp:hover {
+    background: #1da851;
+    border-color: #1da851;
+    color: #fff;
+}
+
+.btn-whatsapp-outline {
+    color: #25d366;
+    border: 1px solid #25d366;
+    background: transparent;
+}
+
+.btn-whatsapp-outline:hover {
+    background: #25d366;
+    color: #fff;
+}
+/* Hero section on home page */
+.hero-section {
+    background: var(--hero-bg);
+    color: white;
+}
+
+.hero-section .text-muted {
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+/* Product cards */
+.product-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: none;
+    overflow: hidden;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.15) !important;
+}
+
+.product-img {
+    height: 220px;
+    object-fit: cover;
+}
+
+.product-img-placeholder {
+    height: 220px;
+}
+
+.product-detail-img {
+    max-height: 450px;
+    width: 100%;
+    object-fit: cover;
+}
+
+.product-detail-placeholder {
+    height: 400px;
+}
+
+/* Cart */
+.cart-thumb {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+}
+
+.quantity-input {
+    width: 70px;
+}
+
+.empty-cart {
+    background: white;
+    border-radius: 0.5rem;
+    padding: 2rem;
+}
+
+/* Auth cards */
+.card {
+    border: none;
+}
+
+/* Pagination */
+.pagination .page-link {
+    color: var(--primary-color);
+}
+
+.pagination .page-item.active .page-link {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+/* Flash messages */
+.messages-container .alert {
+    border-radius: 0.5rem;
+}

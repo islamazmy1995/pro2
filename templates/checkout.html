@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Checkout - Shoe Store{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/checkout.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container py-4 checkout-page">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'cart' %}">Cart</a></li>
+            <li class="breadcrumb-item active">Checkout</li>
+        </ol>
+    </nav>
+
+    <h2 class="fw-bold mb-4"><i class="bi bi-bag-check"></i> Checkout</h2>
+
+    <div class="row g-4">
+        <!-- Shipping form -->
+        <div class="col-lg-7">
+            <div class="card shadow-sm border-0 checkout-card">
+                <div class="card-header bg-primary text-white py-3">
+                    <h5 class="mb-0"><i class="bi bi-truck"></i> Shipping Information</h5>
+                </div>
+                <div class="card-body p-4">
+                    <form method="post" novalidate>
+                        {% csrf_token %}
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Full Name *</label>
+                                {{ form.full_name }}
+                                {% if form.full_name.errors %}
+                                <div class="text-danger small">{{ form.full_name.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Phone Number *</label>
+                                {{ form.phone }}
+                                {% if form.phone.errors %}
+                                <div class="text-danger small">{{ form.phone.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-semibold">Address *</label>
+                                {{ form.address }}
+                                {% if form.address.errors %}
+                                <div class="text-danger small">{{ form.address.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">City *</label>
+                                {{ form.city }}
+                                {% if form.city.errors %}
+                                <div class="text-danger small">{{ form.city.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Notes</label>
+                                {{ form.notes }}
+                            </div>
+                        </div>
+
+                        <hr class="my-4">
+
+                        <h6 class="fw-bold mb-3"><i class="bi bi-cash-coin"></i> Payment Method</h6>
+                        <div class="payment-option p-3 rounded-3 mb-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="payment_method"
+                                       id="payment_cod" value="cod" checked>
+                                <label class="form-check-label fw-semibold" for="payment_cod">
+                                    <i class="bi bi-cash-stack text-success"></i> Cash on Delivery
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg w-100 place-order-btn">
+                            <i class="bi bi-check-circle"></i> Place Order
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Order summary -->
+        <div class="col-lg-5">
+            <div class="card shadow-sm border-0 checkout-summary sticky-lg-top">
+                <div class="card-header bg-dark text-white py-3">
+                    <h5 class="mb-0"><i class="bi bi-receipt"></i> Order Summary</h5>
+                </div>
+                <ul class="list-group list-group-flush">
+                    {% for item in cart_items %}
+                    <li class="list-group-item d-flex gap-3 align-items-center">
+                        {% if item.product.image %}
+                        <img src="{{ item.product.image.url }}" alt="" class="checkout-item-img rounded">
+                        {% endif %}
+                        <div class="flex-grow-1">
+                            <div class="fw-semibold">{{ item.product.title }}</div>
+                            <small class="text-muted">Qty: {{ item.quantity }} × ${{ item.product.price }}</small>
+                        </div>
+                        <span class="fw-bold">${{ item.line_total }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+                <div class="card-footer bg-light p-4">
+                    <div class="d-flex justify-content-between fs-5 fw-bold">
+                        <span>Total</span>
+                        <span class="text-primary">${{ cart_total }}</span>
+                    </div>
+                    <p class="small text-muted mb-0 mt-2">
+                        <i class="bi bi-shield-check"></i> Pay when your order arrives (Cash on Delivery)
+                    </p>
+                </div>
+            </div>
+            <a href="{% url 'cart' %}" class="btn btn-outline-secondary w-100 mt-3">
+                <i class="bi bi-arrow-left"></i> Back to Cart
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

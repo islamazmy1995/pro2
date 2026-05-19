@@ -1,0 +1,282 @@
+/* Landing page — hero, sections, categories, testimonials */
+
+/* Full-bleed hero (escapes container from base) */
+.landing-hero {
+    position: relative;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 40%, #0f3460 100%);
+    margin: -1.5rem calc(-50vw + 50%) 0;
+    width: 100vw;
+    max-width: 100vw;
+    overflow: hidden;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 80%, rgba(102, 126, 234, 0.4) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(118, 75, 162, 0.35) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.min-vh-75 {
+    min-height: 75vh;
+}
+
+.hero-tag {
+    background: rgba(255, 255, 255, 0.15) !important;
+    color: #fff;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+}
+
+.text-gradient {
+    background: linear-gradient(90deg, #a78bfa, #f472b6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero-subtitle {
+    color: rgba(255, 255, 255, 0.85) !important;
+    max-width: 520px;
+}
+
+.stat-box {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(8px);
+    border-radius: 0.75rem;
+    padding: 1rem;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.stat-box h3 {
+    color: #fff;
+    font-weight: 700;
+}
+
+.stat-box small {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.hero-visual {
+    position: relative;
+    height: 320px;
+}
+
+.hero-icon-float {
+    font-size: 8rem;
+    color: rgba(255, 255, 255, 0.9);
+    animation: float 3s ease-in-out infinite;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-circle {
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(167, 139, 250, 0.3), rgba(244, 114, 182, 0.2));
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulse 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; }
+    50% { transform: translate(-50%, -50%) scale(1.08); opacity: 1; }
+}
+
+/* Promo strip */
+.promo-strip {
+    background: #fff;
+    border-bottom: 1px solid #eee;
+    margin: 0 calc(-50vw + 50%);
+    width: 100vw;
+}
+
+.promo-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.5rem;
+}
+
+.promo-item i {
+    color: #0d6efd;
+}
+
+@media (min-width: 768px) {
+    .promo-item {
+        flex-direction: row;
+        justify-content: center;
+        gap: 0.75rem;
+    }
+}
+
+/* Category cards */
+.category-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem 1rem;
+    border-radius: 1rem;
+    text-decoration: none;
+    color: #fff;
+    font-weight: 600;
+    transition: transform 0.2s, box-shadow 0.2s;
+    min-height: 120px;
+}
+
+.category-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    color: #fff;
+}
+
+.category-running { background: linear-gradient(135deg, #667eea, #764ba2); }
+.category-casual { background: linear-gradient(135deg, #f093fb, #f5576c); }
+.category-sports { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+.category-boots { background: linear-gradient(135deg, #43e97b, #38f9d7); }
+.category-sandals { background: linear-gradient(135deg, #fa709a, #fee140); }
+
+.category-icon {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Featured section */
+.featured-section {
+    background: linear-gradient(180deg, #f8f9fa 0%, #fff 100%);
+    margin: 0 calc(-50vw + 50%);
+    width: 100vw;
+}
+
+/* Why section */
+.why-section {
+    background: #fff;
+    margin: 0 calc(-50vw + 50%);
+    width: 100vw;
+}
+
+.why-card {
+    background: #f8f9fa;
+    border: 1px solid #eee;
+    transition: transform 0.2s;
+}
+
+.why-card:hover {
+    transform: translateY(-2px);
+}
+
+.why-card-1 i { color: #667eea; }
+.why-card-2 i { color: #f5576c; }
+.why-card-3 i { color: #43e97b; }
+.why-card-4 i { color: #fa709a; }
+
+.feature-list li {
+    padding: 0.5rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+/* Testimonials */
+.testimonial-card {
+    background: #fff;
+    border-radius: 1rem;
+    border: 1px solid #eee;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    transition: box-shadow 0.2s;
+}
+
+.testimonial-card:hover {
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.avatar-circle {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+/* Shop toolbar */
+.shop-toolbar {
+    background: #fff;
+    border: 1px solid #eee;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+}
+
+.sort-select {
+    min-width: 180px;
+}
+
+.empty-state {
+    background: #fff;
+    border: 2px dashed #dee2e6;
+}
+
+/* Newsletter */
+.newsletter-section {
+    margin: 0 calc(-50vw + 50%) -2rem;
+    width: 100vw;
+    padding-bottom: 2rem;
+}
+
+.newsletter-box {
+    background: linear-gradient(135deg, #1a1a2e, #0f3460);
+    box-shadow: 0 20px 60px rgba(15, 52, 96, 0.3);
+}
+
+/* Product card extras */
+.product-card-img-wrap {
+    overflow: hidden;
+}
+
+.product-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 2;
+}
+
+.category-pill {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    opacity: 0.9;
+}
+
+.price-tag {
+    color: #0f3460;
+    font-size: 1.25rem;
+}
+
+.product-card .product-img {
+    transition: transform 0.4s ease;
+}
+
+.product-card:hover .product-img {
+    transform: scale(1.05);
+}
+
+.section-header h2 {
+    letter-spacing: -0.02em;
+}

@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}Update {{ product.title }} - Shoe Store{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-7">
+            <div class="card shadow border-0">
+                <div class="card-header bg-warning py-3">
+                    <h4 class="mb-0"><i class="bi bi-pencil"></i> Update Product</h4>
+                </div>
+                <div class="card-body p-4">
+                    {% if product.image %}
+                    <p class="text-muted small mb-2">Current image:</p>
+                    <img src="{{ product.image.url }}" alt="{{ product.title }}" class="img-thumbnail mb-3" style="max-height: 140px;">
+                    {% endif %}
+                    <form method="post" enctype="multipart/form-data" novalidate>
+                        {% csrf_token %}
+                        {% for field in form %}
+                        {% include 'includes/form_field.html' with field=field %}
+                        {% endfor %}
+                        <div class="d-flex gap-2 mt-3">
+                            <button type="submit" class="btn btn-warning">
+                                <i class="bi bi-check-lg"></i> Update Product
+                            </button>
+                            <a href="{% url 'product_detail' product.pk %}" class="btn btn-outline-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

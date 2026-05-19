@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ product.title }} - Shoe Store{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+            <li class="breadcrumb-item"><a href="?category={{ product.category }}#shop">{{ product.get_category_display }}</a></li>
+            <li class="breadcrumb-item active">{{ product.title }}</li>
+        </ol>
+    </nav>
+
+    <div class="row g-5">
+        <div class="col-md-6">
+            <div class="detail-image-wrap rounded-4 overflow-hidden shadow">
+                {% if product.image %}
+                <img src="{{ product.image.url }}" class="w-100 product-detail-img" alt="{{ product.title }}">
+                {% else %}
+                <div class="product-detail-placeholder d-flex align-items-center justify-content-center bg-light">
+                    <i class="bi bi-image text-muted display-1"></i>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        <div class="col-md-6">
+            <span class="badge bg-primary mb-2">{{ product.get_category_display }}</span>
+            {% if product.is_featured %}
+            <span class="badge bg-warning text-dark mb-2">Featured</span>
+            {% endif %}
+            <h1 class="display-6 fw-bold mb-2">{{ product.title }}</h1>
+            <div class="mb-3">
+                {% for i in "12345" %}
+                <i class="bi bi-star-fill text-warning"></i>
+                {% endfor %}
+                <span class="text-muted ms-1">(4.8 · 120 reviews)</span>
+            </div>
+            <p class="fs-2 fw-bold text-primary mb-3">${{ product.price }}</p>
+            <p class="text-muted mb-2"><small><i class="bi bi-calendar3"></i> Added {{ product.created_at|date:"F d, Y" }}</small></p>
+            <hr>
+            <h5 class="fw-semibold">Description</h5>
+            <p class="lead text-secondary">{{ product.description }}</p>
+
+            <ul class="list-unstyled detail-features mb-4">
+                <li><i class="bi bi-check2-circle text-success"></i> Free shipping over $75</li>
+                <li><i class="bi bi-check2-circle text-success"></i> 30-day easy returns</li>
+                <li><i class="bi bi-check2-circle text-success"></i> Authentic quality guaranteed</li>
+            </ul>
+
+            <div class="d-flex gap-2 flex-wrap">
+                <a href="{% url 'home' %}#shop" class="btn btn-outline-secondary btn-lg">
+                    <i class="bi bi-arrow-left"></i> Back
+                </a>
+                {% if user.is_authenticated %}
+                <form method="post" action="{% url 'add_to_cart' product.pk %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{% url 'product_detail' product.pk %}">
+                    <button type="submit" class="btn btn-primary btn-lg px-4">
+                        <i class="bi bi-cart-plus"></i> Add to Cart
+                    </button>
+                </form>
+                {% else %}
+                <a href="{% url 'login' %}" class="btn btn-primary btn-lg">Login to Buy</a>
+                {% endif %}
+                {% if user.is_staff %}
+                <a href="{% url 'update_product' product.pk %}" class="btn btn-warning btn-lg">Edit</a>
+                <a href="{% url 'delete_product' product.pk %}" class="btn btn-danger btn-lg">Delete</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    {% if related_products %}
+    <section class="mt-5 pt-5 border-top">
+        <h3 class="fw-bold mb-4">You May Also Like</h3>
+        <div class="row g-4">
+            {% for product in related_products %}
+            <div class="col-sm-6 col-md-3">
+                {% include 'includes/product_card.html' with product=product %}
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+</div>
+{% endblock %}

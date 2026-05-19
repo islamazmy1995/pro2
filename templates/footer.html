@@ -1,0 +1,55 @@
+<footer class="site-footer mt-auto">
+    <div class="footer-main py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h5 class="text-white fw-bold mb-3">
+                        <i class="bi bi-shop"></i> ShoeStore
+                    </h5>
+                    <p class="footer-text">
+                        Your destination for premium footwear. Quality shoes, fair prices,
+                        and service you can trust since day one.
+                    </p>
+                    <div class="social-links d-flex gap-2">
+                        <a href="#" class="social-btn" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="social-btn" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="social-btn" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h6 class="text-white fw-semibold mb-3">Shop</h6>
+                    <ul class="footer-links list-unstyled">
+                        <li><a href="{% url 'home' %}#shop">All Products</a></li>
+                        <li><a href="?category=running#shop">Running</a></li>
+                        <li><a href="?category=casual#shop">Casual</a></li>
+                        <li><a href="?category=sports#shop">Sports</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h6 class="text-white fw-semibold mb-3">Account</h6>
+                    <ul class="footer-links list-unstyled">
+                        {% if user.is_authenticated %}
+                        <li><a href="{% url 'cart' %}">My Cart</a></li>
+                        <li><a href="{% url 'logout' %}">Logout</a></li>
+                        {% else %}
+                        <li><a href="{% url 'login' %}">Login</a></li>
+                        <li><a href="{% url 'register' %}">Register</a></li>
+                        {% endif %}
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h6 class="text-white fw-semibold mb-3">Contact</h6>
+                    <ul class="footer-contact list-unstyled footer-text">
+                        <li><i class="bi bi-geo-alt"></i> 123 Shoe Street, Fashion City</li>
+                        <li><i class="bi bi-envelope"></i> support@shoestore.com</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom py-3 text-center">
+        <div class="container">
+            <small class="footer-text">&copy; {% now "Y" %} Shoe Store Management System. Built with Django & Bootstrap 5.</small>
+        </div>
+    </div>
+</footer>

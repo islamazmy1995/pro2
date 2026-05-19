@@ -1,0 +1,120 @@
+/* Auth pages — login & register split layout */
+
+.auth-split-page {
+    min-height: calc(100vh - 180px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 0 3rem;
+}
+
+.auth-split-page .container {
+    max-width: 960px;
+}
+
+.auth-split-card {
+    border-radius: 1.25rem;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+}
+
+/* Left brand panel */
+.auth-split-brand {
+    background: linear-gradient(145deg, #1a1a2e 0%, #0f3460 50%, #16213e 100%);
+    color: #fff;
+    padding: 3rem 2.5rem;
+    align-items: center;
+}
+
+.auth-brand-inner {
+    max-width: 320px;
+}
+
+.auth-brand-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    opacity: 0.95;
+}
+
+.auth-brand-text {
+    color: rgba(255, 255, 255, 0.85);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+
+.auth-perks li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.95rem;
+}
+
+.auth-perks i {
+    font-size: 1.15rem;
+    color: #a5b4fc;
+}
+
+/* Right form panel */
+.auth-split-form {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5rem 2rem;
+    background: #fff;
+}
+
+.auth-form-wrap {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+}
+
+.auth-form .form-control {
+    border-left: none;
+}
+
+.auth-form .input-group-text {
+    background: #f8fafc;
+    border-right: none;
+    color: #64748b;
+}
+
+.auth-form .input-group:focus-within .input-group-text,
+.auth-form .input-group:focus-within .form-control {
+    border-color: #86b7fe;
+}
+
+.auth-form .input-group:focus-within .input-group-text {
+    color: #0d6efd;
+}
+
+.auth-submit-btn {
+    font-weight: 700;
+    padding: 0.85rem;
+    border-radius: 0.65rem;
+    box-shadow: 0 4px 14px rgba(13, 110, 253, 0.35);
+}
+
+.auth-submit-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(13, 110, 253, 0.4);
+}
+
+/* Mobile: full width card */
+@media (max-width: 991.98px) {
+    .auth-split-page {
+        padding: 1rem 0 2rem;
+        min-height: auto;
+    }
+
+    .auth-split-form {
+        padding: 2rem 1.25rem;
+    }
+
+    .auth-form-wrap {
+        max-width: 100%;
+    }
+}

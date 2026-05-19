@@ -1,0 +1,49 @@
+{# Reusable product card — used on home, featured, and new arrivals #}
+<div class="card product-card h-100 shadow-sm">
+    <div class="product-card-img-wrap position-relative">
+        {% if product.image %}
+        <img src="{{ product.image.url }}" class="card-img-top product-img" alt="{{ product.title }}">
+        {% else %}
+        <div class="card-img-top product-img-placeholder d-flex align-items-center justify-content-center">
+            <i class="bi bi-image text-muted display-4"></i>
+        </div>
+        {% endif %}
+        {% if badge %}
+        <span class="product-badge badge {{ badge_class|default:'bg-danger' }}">{{ badge }}</span>
+        {% endif %}
+        <span class="category-pill badge bg-dark">{{ product.get_category_display }}</span>
+    </div>
+    <div class="card-body d-flex flex-column">
+        <h5 class="card-title mb-1">{{ product.title }}</h5>
+        <div class="product-rating mb-2">
+            {% for i in "12345" %}
+            <i class="bi bi-star-fill text-warning small"></i>
+            {% endfor %}
+            <span class="text-muted small ms-1">(4.8)</span>
+        </div>
+        <p class="card-text text-muted small flex-grow-1">
+            {{ product.description|truncatewords:12 }}
+        </p>
+        <p class="fw-bold price-tag mb-3">${{ product.price }}</p>
+        <div class="d-flex gap-2 mt-auto">
+            <a href="{% url 'product_detail' product.pk %}" class="btn btn-outline-primary btn-sm flex-grow-1">
+                <i class="bi bi-eye"></i> View
+            </a>
+            {% if user.is_authenticated %}
+            <form method="post" action="{% url 'add_to_cart' product.pk %}" class="flex-grow-1">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                <button type="submit" class="btn btn-primary btn-sm w-100">
+                    <i class="bi bi-cart-plus"></i>
+                </button>
+            </form>
+            {% endif %}
+        </div>
+        {% if user.is_staff %}
+        <div class="mt-2 d-flex gap-2">
+            <a href="{% url 'update_product' product.pk %}" class="btn btn-warning btn-sm">Edit</a>
+            <a href="{% url 'delete_product' product.pk %}" class="btn btn-danger btn-sm">Delete</a>
+        </div>
+        {% endif %}
+    </div>
+</div>

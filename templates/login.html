@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Login - Shoe Store{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/auth.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="auth-split-page">
+    <div class="container">
+        <div class="row g-0 auth-split-card shadow-lg">
+            <div class="col-lg-5 d-none d-lg-flex auth-split-brand">
+                <div class="auth-brand-inner">
+                    <i class="bi bi-shop auth-brand-icon"></i>
+                    <h2 class="fw-bold">Welcome Back</h2>
+                    <p class="auth-brand-text">
+                        Sign in to access your cart, order history, and exclusive deals.
+                    </p>
+                    <ul class="auth-perks list-unstyled">
+                        <li><i class="bi bi-bag-heart"></i> Continue shopping</li>
+                        <li><i class="bi bi-receipt"></i> Track your orders</li>
+                        <li><i class="bi bi-lightning"></i> Faster checkout</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-lg-7 auth-split-form">
+                <div class="auth-form-wrap">
+                    <div class="text-center d-lg-none mb-4">
+                        <i class="bi bi-person-circle display-4 text-primary"></i>
+                        <h4 class="fw-bold mt-2">Sign In</h4>
+                    </div>
+
+                    <div class="d-none d-lg-block mb-4">
+                        <h3 class="fw-bold mb-1">Sign In</h3>
+                        <p class="text-muted mb-0">Enter your account credentials</p>
+                    </div>
+
+                    <form method="post" novalidate class="auth-form">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="id_username" class="form-label fw-semibold">Username</label>
+                            <div class="input-group input-group-lg">
+                                <span class="input-group-text"><i class="bi bi-person"></i></span>
+                                {{ form.username }}
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label for="id_password" class="form-label fw-semibold">Password</label>
+                            <div class="input-group input-group-lg">
+                                <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                                {{ form.password }}
+                            </div>
+                        </div>
+                        {% if form.non_field_errors %}
+                        <div class="alert alert-danger">{{ form.non_field_errors.0 }}</div>
+                        {% endif %}
+                        <button type="submit" class="btn btn-primary btn-lg w-100 auth-submit-btn">
+                            <i class="bi bi-box-arrow-in-right"></i> Sign In
+                        </button>
+                    </form>
+
+                    <p class="text-center text-muted mt-4 mb-0">
+                        New here?
+                        <a href="{% url 'register' %}" class="fw-semibold text-decoration-none">Create account</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
